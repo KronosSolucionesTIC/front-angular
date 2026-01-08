@@ -8,6 +8,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import { LoginRequest, LoginResponse } from '../../core/auth/auth.models';
 import { AuthService } from '../../core/auth/auth.service';
+import { NotificationService } from '../../shared/notification/notification.service';
 
 @Component({
   standalone: true,
@@ -34,6 +35,10 @@ export class LoginComponent {
     username: ['', [Validators.required]],
     password: ['', [Validators.required]]
   });
+
+  constructor(
+    private notificationService: NotificationService
+  ) {}
 
   login(): void {
     if (!this.isFormValid()) return;
@@ -77,10 +82,12 @@ export class LoginComponent {
   }
 
   private onLoginError(err: HttpErrorResponse): void {
-    this.error = err.error?.message ?? 'Credenciales inválidas';
-
-    console.error('Login error', this.error);
     this.stopLoading();
+
+    const message =
+      err?.error?.message ?? 'Usuario o contraseña incorrectos';
+
+    this.notificationService.error(message);
   }
 
 }

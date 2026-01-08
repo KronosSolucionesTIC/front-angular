@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NotificationComponent } from './shared/notification/notification.component';
 
 @Component({
-  standalone: true,
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: `<router-outlet />`
+  standalone: true,
+  imports: [RouterOutlet, NotificationComponent],
+  template: `
+    <router-outlet></router-outlet>
+    <app-notification></app-notification>
+  `
 })
 export class AppComponent {}
