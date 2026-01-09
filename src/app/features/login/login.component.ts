@@ -5,10 +5,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 
-import { LoginRequest, LoginResponse } from '../../core/auth/auth.models';
+import { LoginRequest } from '../../core/auth/auth.models';
 import { AuthService } from '../../core/auth/auth.service';
-import { NotificationService } from '../../shared/notification/notification.service';
+import { PopupComponent } from '../../shared/popup/popup.component';
 
 @Component({
   standalone: true,
@@ -18,7 +20,8 @@ import { NotificationService } from '../../shared/notification/notification.serv
     MatCardModule,
     MatInputModule,
     MatButtonModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    MatDialogModule
   ],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
@@ -36,9 +39,7 @@ export class LoginComponent {
     password: ['', [Validators.required]]
   });
 
-  constructor(
-    private notificationService: NotificationService
-  ) {}
+  constructor(private dialog: MatDialog) {}
 
   login(): void {
     if (!this.isFormValid()) return;
@@ -72,12 +73,12 @@ export class LoginComponent {
 
   private executeLogin(payload: LoginRequest): void {
     this.authService.login(payload).subscribe({
-      next: (response) => this.onLoginSuccess(response),
+      next: () => this.onLoginSuccess(),
       error: (err) => this.onLoginError(err)
     });
   }
 
-  private onLoginSuccess(response: LoginResponse): void {
+  private onLoginSuccess(): void {
     this.stopLoading();
   }
 
@@ -87,7 +88,11 @@ export class LoginComponent {
     const message =
       err?.error?.message ?? 'Usuario o contraseña incorrectos';
 
-    this.notificationService.error(message);
+    this.dialog.open(PopupComponent, {
+      width: '400px',
+      disableClose: true,
+      data: { message }
+    });
   }
 
 }
