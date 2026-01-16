@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 
 import { LoginRequest } from '../../core/auth/auth.models';
 import { AuthService } from '../../core/auth/auth.service';
@@ -27,7 +28,7 @@ import { PopupComponent } from '../../shared/popup/popup.component';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-
+  private router = inject(Router);
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
 
@@ -80,6 +81,11 @@ export class LoginComponent {
 
   private onLoginSuccess(): void {
     this.stopLoading();
+    this.redirectDashboard();
+  }
+
+  private redirectDashboard(): void {
+    this.router.navigate(['/dashboard']);
   }
 
   private onLoginError(err: HttpErrorResponse): void {
